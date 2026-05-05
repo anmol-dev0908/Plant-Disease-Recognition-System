@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Recognition</title>
+    <!-- url_for ensures paths are correctly resolved by Flask -->
+    <link rel="icon" href="{{ url_for('static', filename='images/logo.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .result-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            color: #2c3e50;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .prediction-label {
+            color: #198754;
+            font-weight: 800;
+            text-transform: capitalize;
+        }
+        .section-title {
+            font-weight: 700;
+            margin-top: 15px;
+            color: #34495e;
+        }
+        .result-image {
+            max-height: 400px;
+            object-fit: cover;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="logo" width="30" height="24" class="d-inline-block align-text-top">
+                PHASAL
+            </a>
+        </div>
+    </nav>
+
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <div class="carousel-text-wrapper container py-5">
+                <h1 class="carousel-text-title text-center mb-4">Plant Disease Recognition</h1>
+                
+                <div class="form-box mx-auto" style="max-width: 800px;">
+                    <form action="/upload/" method="POST" enctype="multipart/form-data" class="text-center mb-5">
+                        <h2 class="mb-3">Upload Leaf Image</h2>
+                        <div class="input-group mb-3">
+                            <input type="file" class="form-control" accept="image/png, image/jpeg" name="img" required>
+                            <button class="btn btn-success" type="submit">Analyze Image</button>
+                        </div>
+                    </form>
+
+                    {% if result %}
+                    <div class="result-container mt-4 anim-fade-in">
+                        <div class="result-box p-4">
+                            <div class="row">
+                                <!-- Image Side -->
+                                <div class="col-lg-5 mb-4 mb-lg-0">
+                                    <div class="text-center">
+                                        <img src="{{ imagepath }}" alt="Analyzed leaf" class="result-image rounded shadow-sm">
+                                        <p class="text-muted mt-2 small">Uploaded Image</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Content Side -->
+                                <div class="col-lg-7">
+                                    <h2 class="border-bottom pb-2 mb-3">Detection Summary</h2>
+                                    
+                                    <div class="result-text-content">
+                                        <h5 class="section-title">Identified Condition:</h5>
+                                        <p class="fs-4 prediction-label">{{ prediction['name'].replace('___', ' - ').replace('_', ' ') }}</p>
+                                        
+                                        <h5 class="section-title">Possible Cause:</h5>
+                                        <p class="lead" style="font-size: 1.1rem;">{{ prediction['cause'] }}</p>
+                                        
+                                        <h5 class="section-title">Recommended Action/Cure:</h5>
+                                        <div class="alert alert-success border-0">
+                                            {{ prediction['cure'] }}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4 pt-2">
+                                        <a href="/" class="btn btn-outline-secondary btn-sm">Scan Another Leaf</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

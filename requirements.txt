@@ -1,0 +1,6 @@
+flask==2.2.5
+keras==3.0.5
+numpy==1.24.3
+gunicorn==20.1.0
+protobuf==4.21.12
+h5py==3.10.0
